@@ -3,7 +3,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class insertdata {
+public class InsertData{
 
     public boolean emailExists(String email) {
 

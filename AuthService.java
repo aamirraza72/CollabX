@@ -2,8 +2,12 @@ import java.util.Scanner;
 
 public class AuthService {
 
-    private final Scanner sc = new Scanner(System.in);
-    private final insertdata data = new insertdata();
+    private final Scanner sc;
+    private final InsertData data = new InsertData();
+
+    public AuthService(Scanner sc) {
+        this.sc = sc;
+    }
 
     public void register() {
 
