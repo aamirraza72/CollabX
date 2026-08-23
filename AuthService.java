@@ -2,37 +2,74 @@ import java.util.Scanner;
 
 public class AuthService {
 
-    Scanner sc = new Scanner(System.in);
+    private final Scanner sc = new Scanner(System.in);
+    private final insertdata data = new insertdata();
 
-   public void register() {
+    public void register() {
 
-    System.out.println("===== REGISTER =====");
+        System.out.println("===== REGISTER =====");
 
-    System.out.print("Enter Name: ");
-    String name = sc.nextLine();
+        String name;
+        do {
+            System.out.print("Enter Name: ");
+            name = sc.nextLine().trim();
+            if (name.isEmpty()) {
+                System.out.println("Name cannot be empty!");
+            }
+        } while (name.isEmpty());
 
-    System.out.print("Enter Email: ");
-    String email = sc.nextLine();
+        String email;
+        while (true) {
+            System.out.print("Enter Email: ");
+            email = sc.nextLine().trim();
 
-    System.out.print("Enter Password: ");
-    String password = sc.nextLine();
+            if (email.isEmpty()) {
+                System.out.println("Email cannot be empty!");
+                continue;
+            }
 
-    User user = new User(name, email, password);
+            if (data.emailExists(email)) {
+                System.out.println("Email already exists! Please enter a different email.");
+            } else {
+                break;
+            }
+        }
 
-    System.out.println("Registration Successful!");
-    System.out.println("Welcome " + user.name);
-}
+        String password;
+        do {
+            System.out.print("Enter Password: ");
+            password = sc.nextLine();
+            if (password.isEmpty()) {
+                System.out.println("Password cannot be empty!");
+            }
+        } while (password.isEmpty());
+
+        boolean result = data.userData(name, email, password);
+
+        if (result) {
+            System.out.println("Registration Successful!");
+            System.out.println("Welcome " + name);
+        } else {
+            System.out.println("Registration Failed!");
+        }
+    }
 
     public void login() {
 
-        System.out.println("\n===== LOGIN =====");
+        System.out.println("===== LOGIN =====");
 
         System.out.print("Enter Email: ");
-        String email = sc.nextLine();
+        String email = sc.nextLine().trim();
 
         System.out.print("Enter Password: ");
         String password = sc.nextLine();
 
-        System.out.println("Login Successful!");
+        boolean result = data.loginUser(email, password);
+
+        if (result) {
+            System.out.println("Login Successful!");
+        } else {
+            System.out.println("Invalid Email or Password!");
+        }
     }
 }

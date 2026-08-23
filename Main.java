@@ -1,40 +1,50 @@
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
-
         AuthService auth = new AuthService();
 
-        System.out.println("=================================");
-        System.out.println("WELCOME TO COLLABX");
-        System.out.println("1. Register");
-        System.out.println("2. Login");
-        System.out.println("3. Exit");
-        System.out.println("=================================");
+        while (true) {
 
-        System.out.print("Enter Choice: ");
-        int choice = sc.nextInt();
+            System.out.println("=================================");
+            System.out.println("WELCOME TO COLLABX");
+            System.out.println("1. Register");
+            System.out.println("2. Login");
+            System.out.println("3. Exit");
+            System.out.println("=================================");
 
-        switch (choice) {
+            System.out.print("Enter Choice: ");
 
-         case 1:
-        auth.register();
-         break;
+            if (!sc.hasNextInt()) {
+                System.out.println("Please enter a valid number (1, 2, or 3)!");
+                sc.nextLine();
+                continue;
+            }
 
-        case 2:
-        auth.login();
-         break;
+            int choice = sc.nextInt();
+            sc.nextLine();
 
-            case 3:
-                System.out.println("Thank you for using CollabX!");
-                break;
+            switch (choice) {
 
-            default:
-                System.out.println("Invalid Choice!");
+                case 1:
+                    auth.register();
+                    break;
+
+                case 2:
+                    auth.login();
+                    break;
+
+                case 3:
+                    System.out.println("Thank you for using CollabX!");
+                    sc.close();
+                    return;
+
+                default:
+                    System.out.println("Invalid Choice!");
+            }
         }
-
-        sc.close();
     }
 }
