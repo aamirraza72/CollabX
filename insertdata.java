@@ -9,7 +9,7 @@ public class insertdata {
 
         String query = "SELECT email FROM registration WHERE email = ?";
 
-        try (Connection con = databaseMangament.getConnection();
+        try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(query)) {
 
             ps.setString(1, email);
@@ -28,7 +28,7 @@ public class insertdata {
 
         String query = "INSERT INTO registration (name, email, password) VALUES (?, ?, ?)";
 
-        try (Connection con = databaseMangament.getConnection();
+        try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(query)) {
 
             ps.setString(1, name);
@@ -48,7 +48,7 @@ public class insertdata {
 
         String query = "SELECT * FROM registration WHERE email = ? AND password = ?";
 
-        try (Connection con = databaseMangament.getConnection();
+        try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(query)) {
 
             ps.setString(1, email);
