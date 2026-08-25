@@ -2,74 +2,58 @@ import java.util.Scanner;
 
 public class AuthService {
 
-    private final Scanner sc = new Scanner(System.in);
-    private final insertdata data = new insertdata();
+        private final Scanner sc;
+        private final insertdata data;
 
-    public void register() {
-
-        System.out.println("===== REGISTER =====");
-
-        String name;
-        do {
-            System.out.print("Enter Name: ");
-            name = sc.nextLine().trim();
-            if (name.isEmpty()) {
-                System.out.println("Name cannot be empty!");
-            }
-        } while (name.isEmpty());
-
-        String email;
-        while (true) {
-            System.out.print("Enter Email: ");
-            email = sc.nextLine().trim();
-
-            if (email.isEmpty()) {
-                System.out.println("Email cannot be empty!");
-                continue;
-            }
-
-            if (data.emailExists(email)) {
-                System.out.println("Email already exists! Please enter a different email.");
-            } else {
-                break;
-            }
+        public AuthService(Scanner sc) {
+                this.sc = sc;
+                data = new insertdata();
         }
 
-        String password;
-        do {
-            System.out.print("Enter Password: ");
-            password = sc.nextLine();
-            if (password.isEmpty()) {
-                System.out.println("Password cannot be empty!");
-            }
-        } while (password.isEmpty());
+        public void register() {
+                System.out.println("===== REGISTER =====");
 
-        boolean result = data.userData(name, email, password);
+                System.out.print("Enter Name: ");
+                String name = sc.nextLine().trim();
 
-        if (result) {
-            System.out.println("Registration Successful!");
-            System.out.println("Welcome " + name);
-        } else {
-            System.out.println("Registration Failed!");
+                System.out.print("Enter Email: ");
+                String email = sc.nextLine().trim();
+
+                System.out.print("Enter Password: ");
+                String password = sc.nextLine();
+
+                if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
+                        System.out.println("Name, email and password cannot be empty!");
+                        return;
+                }
+
+                if (data.emailExists(email)) {
+                        System.out.println("Email is already registered!");
+                        return;
+                }
+
+                if (data.userData(name, email, password)) {
+                        System.out.println("Registration successful!");
+                } else {
+                        System.out.println("Registration failed!");
+                }
         }
-    }
 
-    public void login() {
+        public void login() {
+                System.out.println("===== LOGIN =====");
 
-        System.out.println("===== LOGIN =====");
+                System.out.print("Enter Email: ");
+                String email = sc.nextLine().trim();
 
-        System.out.print("Enter Email: ");
-        String email = sc.nextLine().trim();
+                System.out.print("Enter Password: ");
+                String password = sc.nextLine();
 
-        System.out.print("Enter Password: ");
-        String password = sc.nextLine();
-
-        boolean result = data.loginUser(email, password);
-
-        if (result) {
-            System.out.println("Login Successful!");
-        } else {
-            System.out.println("Invalid Email or Password!");
+                if (data.loginUser(email, password)) {
+                        System.out.println("Login Successful!");
+                        System.out.println("Welcome to CollabX!");
+                        new Dashboard(email, sc).showDashboard();
+                } else {
+                        System.out.println("Invalid Email or Password!");
+                }
         }
-    }
 }
