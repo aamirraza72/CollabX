@@ -4,11 +4,14 @@ public class AuthService {
 
     private final Scanner sc;
     private final InsertData data = new InsertData();
-
+ private final Dashboard dashboard;
+ 
     public AuthService(Scanner sc) {
         this.sc = sc;
+       this.dashboard = new Dashboard(sc);
     }
 
+    //register on collabX
     public void register() {
 
         System.out.println("===== REGISTER =====");
@@ -72,7 +75,11 @@ public class AuthService {
 
         if (result) {
             System.out.println("Login Successful!");
-        } else {
+              dashboard.show();
+
+        } 
+
+else {
             System.out.println("Invalid Email or Password!");
         }
     }
