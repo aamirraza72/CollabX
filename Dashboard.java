@@ -31,10 +31,10 @@ switch (choice) {
         projectDAO.createProject();
         break;
     case 2:
-        // projectDAO.viewProject();
+        projectDAO.viewProjects();
         break;
     case 3:
-        //  projectDAO.searchProject();
+         projectDAO.searchProjects();
         break;
     case 4:
         //  projectDAO.joinProject();
