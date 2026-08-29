@@ -43,24 +43,29 @@ public class InsertData{
             return false;
         }
     }
+    
+public int loginUser(String email, String password) {
 
-    public boolean loginUser(String email, String password) {
+    String query = "SELECT id FROM registration WHERE email = ? AND password = ?";
 
-        String query = "SELECT * FROM registration WHERE email = ? AND password = ?";
+    try (Connection con = DBConnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(query)) {
 
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(query)) {
+        ps.setString(1, email);
+        ps.setString(2, password);
 
-            ps.setString(1, email);
-            ps.setString(2, password);
+        try (ResultSet rs = ps.executeQuery()) {
 
-            try (ResultSet rs = ps.executeQuery()) {
-                return rs.next();
+            if (rs.next()) {
+                return rs.getInt("id");
             }
 
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
         }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
     }
+
+    return -1;
+}
 }

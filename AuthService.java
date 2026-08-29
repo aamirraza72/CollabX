@@ -71,13 +71,12 @@ public class AuthService {
         System.out.print("Enter Password: ");
         String password = sc.nextLine();
 
-        boolean result = data.loginUser(email, password);
+        int userId = data.loginUser(email, password);
 
-        if (result) {
+        if (userId != -1) {
             System.out.println("Login Successful!");
-              dashboard.show();
-
-        } 
+              dashboard.show(userId);        
+            } 
 
 else {
             System.out.println("Invalid Email or Password!");

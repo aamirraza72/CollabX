@@ -8,7 +8,7 @@ public class ProjectDAO {
     public ProjectDAO(Scanner sc) {
         this.sc = sc;
     }
-
+//*********************createProject************* */
     public void createProject() {
 
         System.out.println("Enter project name: ");
@@ -42,7 +42,7 @@ public class ProjectDAO {
             e.printStackTrace();
         }
     }
-
+//***********************viewProjects****************** */
     public void viewProjects() {
 
         String query = "SELECT id, project_name, description, created_by FROM projects";
@@ -71,6 +71,8 @@ public class ProjectDAO {
             e.printStackTrace();
         }
     }
+
+    //**********************searchProjects******************** */
 
     public void searchProjects() {
 
@@ -107,4 +109,114 @@ public class ProjectDAO {
             e.printStackTrace();
         }
     }
+
+    //----------joinProject-------------------
+    public void joinProject(int userId){
+        System.out.print("Enter Project ID: ");
+int projectId = sc.nextInt(); 
+ sc.nextLine();
+
+String query = "INSERT INTO project_join_requests (project_id, user_id) VALUES (?, ?)";
+
+try (Connection con = DBConnection.getConnection();
+     PreparedStatement ps = con.prepareStatement(query)) {
+
+    ps.setInt(1, projectId);
+    ps.setInt(2, userId);
+
+    ps.executeUpdate();
+
+    System.out.println("Join request sent.\n Pending from project admin.");
+
+} catch (SQLException e) {
+    e.printStackTrace();
 }
+    }
+ 
+  //*****************myProjects************8
+    public void myProject(int userId) {
+
+    String query = "SELECT project_join_requests.id AS request_id, " +
+                   "project_join_requests.user_id, " +
+                   "projects.id AS project_id, " +
+                   "projects.project_name, " +
+                   "project_join_requests.status " +
+                   "FROM project_join_requests " +
+                   "JOIN projects " +
+                   "ON project_join_requests.project_id = projects.id " +
+                   "WHERE projects.created_by = ? " +
+                   "AND project_join_requests.status = 'PENDING'";
+
+    try (Connection con = DBConnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(query)) {
+
+        ps.setInt(1, userId);
+
+        try (ResultSet rs = ps.executeQuery()) {
+
+            boolean found = false;
+
+            while (rs.next()) {
+                found = true;
+
+                System.out.println("Request ID: " + rs.getInt("request_id"));
+                System.out.println("User ID: " + rs.getInt("user_id"));
+                System.out.println("Project ID: " + rs.getInt("project_id"));
+                System.out.println("Project Name: " + rs.getString("project_name"));
+                System.out.println("Status: " + rs.getString("status"));
+            }
+
+            if (!found) {
+                System.out.println("No pending requests.");
+                return;
+            }
+        }
+
+        System.out.print("Enter Request ID: ");
+        int requestId = sc.nextInt();
+
+        System.out.println("1. Approve");
+        System.out.println("2. Reject");
+        System.out.print("Enter choice: ");
+        int choice = sc.nextInt();
+
+        if (choice == 1) {
+
+            String memberQuery =
+                    "INSERT INTO project_members (project_id, user_id) " +
+                    "SELECT project_id, user_id FROM project_join_requests WHERE id = ?";
+
+            String updateQuery =
+                    "UPDATE project_join_requests SET status = 'APPROVED' WHERE id = ?";
+
+            PreparedStatement ps1 = con.prepareStatement(memberQuery);
+            ps1.setInt(1, requestId);
+            ps1.executeUpdate();
+
+            PreparedStatement ps2 = con.prepareStatement(updateQuery);
+            ps2.setInt(1, requestId);
+            ps2.executeUpdate();
+
+            System.out.println("Request Approved!");
+
+        } else if (choice == 2) {
+
+            String query2 =
+                    "UPDATE project_join_requests SET status = 'REJECTED' WHERE id = ?";
+
+            PreparedStatement ps2 = con.prepareStatement(query2);
+            ps2.setInt(1, requestId);
+            ps2.executeUpdate();
+
+            System.out.println("Request Rejected!");
+
+        } else {
+            System.out.println("Invalid choice!");
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+}
+
+    }

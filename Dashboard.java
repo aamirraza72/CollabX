@@ -11,7 +11,7 @@ public class Dashboard {
     }
 
 
-    public void show(){
+    public void show(int userId){
 int choice;
 do {
     System.out.println();
@@ -26,6 +26,8 @@ System.out.println();
         System.out.print("Enter Choice: " );
         choice = sc.nextInt();
         sc.nextLine();   // leftover Enter consume
+        System.out.println("-----------------------------------------------");
+
 switch (choice) {
     case 1:
         projectDAO.createProject();
@@ -37,11 +39,11 @@ switch (choice) {
          projectDAO.searchProjects();
         break;
     case 4:
-        //  projectDAO.joinProject();
+         projectDAO.joinProject(userId);
         break;
-    // case 5:
-    //      projectDAO.myProject();
-       // break;
+    case 5:
+         projectDAO.myProject(userId);
+       break;
     case 6:
          System.out.println("Logging out...");
                     break;
