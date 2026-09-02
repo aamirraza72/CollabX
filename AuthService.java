@@ -4,11 +4,13 @@ public class AuthService {
 
     private final Scanner sc;
     private final InsertData data = new InsertData();
- private final Dashboard dashboard;
- 
+    private final Dashboard dashboard;
+    private final AdminPanel adminPanel;
+
     public AuthService(Scanner sc) {
         this.sc = sc;
-       this.dashboard = new Dashboard(sc);
+        this.dashboard = new Dashboard(sc);
+        this.adminPanel = new AdminPanel(sc, 1);
     }
 
     //register on collabX
@@ -75,10 +77,14 @@ public class AuthService {
 
         if (userId != -1) {
             System.out.println("Login Successful!");
-              dashboard.show(userId);        
-            } 
-
-else {
+            
+            if (userId == 1) {
+                System.out.println("Welcome Admin!");
+                adminPanel.show();
+            } else {
+                dashboard.show(userId);
+            }
+        } else {
             System.out.println("Invalid Email or Password!");
         }
     }
